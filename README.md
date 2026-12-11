@@ -4,7 +4,7 @@
 - **Universidad:** UNETI · Trayecto 4 · Sección `6AB-7AB-2026-2`
 - **Unidad Curricular:** Inteligencia Artificial (`IA_Base-6AB-7AB-2026-2`)
 - **Docente:** Profa. Ivannie Blanco
-- **Integrantes:** Frederick Durán · Eliezer González
+- **Autor:** Frederick Durán
 
 ---
 
