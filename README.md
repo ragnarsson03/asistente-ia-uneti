@@ -14,7 +14,7 @@ Desarrollar y desplegar una aplicación web funcional que integre procesamiento 
 ## Arquitectura y Tecnologías
 - **Frontend:** HTML5 semántico, CSS3 (diseño responsivo, sin dependencias) y JavaScript moderno (`Fetch API` + `AbortController` para control de *timeouts*).
 - **Backend Proxy (Serverless):** Cloudflare Pages Functions (`functions/api/chat.js`) para proteger la clave de API sin exponerla en el navegador.
-- **Proveedor de IA:** Google Gemini API (`gemini-2.5-flash`).
+- **Proveedor de IA:** Google Gemini API (`gemini-3.5-flash-lite`).
 - **Hosting y Pruebas:** Cloudflare Pages / túneles `cloudflared`.
 
 ## Estructura del Repositorio
