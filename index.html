@@ -3,40 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asistente FAQ UNETI — IA</title>
+  <title>Mesa de Ayuda FAQ — UNETI</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="container">
-    <header class="header">
-      <div class="badge">Inteligencia Artificial · UNETI</div>
-      <h1>Asistente Inteligente FAQ</h1>
-      <p class="subtitle">Consultas académicas y técnicas en tiempo real con IA.</p>
-    </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">U</span>
+        <div>
+          <strong>UNETI · Mesa de Ayuda Académica</strong>
+          <small>Inteligencia Artificial · Sección 6AB-7AB-2026-2</small>
+        </div>
+      </div>
+      <span class="pill">Evaluación 1</span>
+    </div>
+  </header>
 
-    <section class="suggestions" aria-label="Preguntas frecuentes sugeridas">
-      <button type="button" class="chip" data-q="¿Qué es el Trayecto 4 en UNETI y qué enfoque tiene?">¿Qué es Trayecto 4?</button>
-      <button type="button" class="chip" data-q="¿Cómo funciona una arquitectura de microservicios?">Microservicios</button>
-      <button type="button" class="chip" data-q="¿Qué ventajas tiene usar Fetch API con funciones serverless?">Fetch + Serverless</button>
+  <main class="container">
+    <section class="intro">
+      <h1>Preguntas Frecuentes (FAQ)</h1>
+      <p>Consulta dudas sobre la carrera, desarrollo web o Inteligencia Artificial. El sistema procesa tu pregunta y responde al instante.</p>
     </section>
 
-    <form id="chat-form" class="chat-form">
-      <label for="prompt-input" class="sr-only">Escribe tu consulta</label>
-      <textarea
-        id="prompt-input"
-        rows="3"
-        placeholder="Escribe tu pregunta aquí..."
-        required
-      ></textarea>
-      <div class="actions">
-        <span id="status-text" class="status" aria-live="polite"></span>
-        <button type="submit" id="submit-btn">Consultar IA</button>
+    <section class="card">
+      <div class="faq-list" aria-label="Consultas frecuentes">
+        <span class="faq-label">Consultas rápidas:</span>
+        <button type="button" class="chip" data-q="¿Cuáles son los trayectos del PNFI en la UNETI y en qué se enfoca el Trayecto 4?">Trayectos PNFI</button>
+        <button type="button" class="chip" data-q="¿Qué diferencia hay entre HTML5, CSS3 y JavaScript al integrar una API de IA?">HTML, CSS y JS</button>
+        <button type="button" class="chip" data-q="¿Por qué es importante manejar errores y timeouts al consumir una API de IA con Fetch?">Manejo de errores</button>
       </div>
-    </form>
 
-    <section id="response-box" class="response-box hidden" aria-live="polite">
+      <form id="chat-form" class="chat-form">
+        <label for="prompt-input" class="field-label">Tu pregunta</label>
+        <textarea
+          id="prompt-input"
+          rows="3"
+          placeholder="Ej. ¿Cómo funciona la integración de una API de procesamiento de lenguaje natural en una app web?"
+          required
+        ></textarea>
+        <div class="actions">
+          <span id="status-text" class="status" aria-live="polite"></span>
+          <button type="submit" id="submit-btn">Enviar consulta</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="response-box" class="card response-box hidden" aria-live="polite">
       <div class="response-header">
-        <strong>Respuesta</strong>
+        <strong>Respuesta del Asistente</strong>
         <span id="model-tag" class="tag"></span>
       </div>
       <div id="response-content" class="response-content"></div>
@@ -46,7 +61,7 @@
   </main>
 
   <footer class="footer">
-    <span>Frederick Durán &amp; Eliezer González · Sección 6AB-7AB-2026-2</span>
+    <span>Desarrollado por Frederick Durán y Eliezer González · UNETI 2026-2</span>
   </footer>
 
   <script src="app.js"></script>
