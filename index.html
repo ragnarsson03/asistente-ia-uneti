@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asistente FAQ UNETI — IA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="badge">Inteligencia Artificial · UNETI</div>
+      <h1>Asistente Inteligente FAQ</h1>
+      <p class="subtitle">Consultas académicas y técnicas en tiempo real con IA.</p>
+    </header>
+
+    <section class="suggestions" aria-label="Preguntas frecuentes sugeridas">
+      <button type="button" class="chip" data-q="¿Qué es el Trayecto 4 en UNETI y qué enfoque tiene?">¿Qué es Trayecto 4?</button>
+      <button type="button" class="chip" data-q="¿Cómo funciona una arquitectura de microservicios?">Microservicios</button>
+      <button type="button" class="chip" data-q="¿Qué ventajas tiene usar Fetch API con funciones serverless?">Fetch + Serverless</button>
+    </section>
+
+    <form id="chat-form" class="chat-form">
+      <label for="prompt-input" class="sr-only">Escribe tu consulta</label>
+      <textarea
+        id="prompt-input"
+        rows="3"
+        placeholder="Escribe tu pregunta aquí..."
+        required
+      ></textarea>
+      <div class="actions">
+        <span id="status-text" class="status" aria-live="polite"></span>
+        <button type="submit" id="submit-btn">Consultar IA</button>
+      </div>
+    </form>
+
+    <section id="response-box" class="response-box hidden" aria-live="polite">
+      <div class="response-header">
+        <strong>Respuesta</strong>
+        <span id="model-tag" class="tag"></span>
+      </div>
+      <div id="response-content" class="response-content"></div>
+    </section>
+
+    <div id="error-box" class="error-box hidden" role="alert"></div>
+  </main>
+
+  <footer class="footer">
+    <span>Frederick Durán &amp; Eliezer González · Sección 6AB-7AB-2026-2</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
