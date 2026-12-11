@@ -9,7 +9,8 @@ export async function onRequestPost(context) {
   }
 
   const prompt = (body?.prompt || "").trim();
-  if (!prompt) {
+  const file = body?.file || null;
+  if (!prompt && !file) {
     return json({ error: "La consulta no puede estar vacía." }, 400);
   }
 
@@ -18,12 +19,18 @@ export async function onRequestPost(context) {
     return json(
       {
         reply:
-          "No se detectó GEMINI_API_KEY en Cloudflare. Configúrala en Variables de Entorno (.dev.vars en local) para activar respuestas reales.",
+          "[Modo Mockup] Configura GEMINI_API_KEY en Cloudflare para activar respuestas reales.",
         model: "mockup-local",
       },
       200
     );
   }
+
+  const parts = [];
+  if (file?.data && file?.mimeType) {
+    parts.push({ inlineData: { mimeType: file.mimeType, data: file.data } });
+  }
+  parts.push({ text: prompt || "Analiza brevemente el archivo adjunto." });
 
   const model = "gemini-3.5-flash-lite";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
@@ -36,11 +43,11 @@ export async function onRequestPost(context) {
         system_instruction: {
           parts: [
             {
-              text: "Eres un asistente académico claro y conciso de la UNETI (Universidad Nacional Experimental de las Telecomunicaciones e Informática). Responde en español de forma directa.",
+              text: "Eres el asistente académico de la UNETI. Responde en español de forma MUY breve, clara y directa (máximo 4 líneas o 3 puntos cortos). No uses formato Markdown ni asteriscos.",
             },
           ],
         },
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        contents: [{ role: "user", parts }],
       }),
     });
 
