@@ -18,7 +18,7 @@ export async function onRequestPost(context) {
     return json(
       {
         reply:
-          "[Modo Mockup] No se detectó GEMINI_API_KEY en Cloudflare. Configúrala en Variables de Entorno (.dev.vars en local) para activar respuestas reales.",
+          "No se detectó GEMINI_API_KEY en Cloudflare. Configúrala en Variables de Entorno (.dev.vars en local) para activar respuestas reales.",
         model: "mockup-local",
       },
       200
